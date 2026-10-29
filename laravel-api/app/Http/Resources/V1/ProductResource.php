@@ -10,6 +10,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class ProductResource extends JsonResource
 {
+    /**
+     * Build the array that becomes the JSON response.
+     */
     public function toArray(Request $request): array
     {
         return [
@@ -28,7 +31,7 @@ class ProductResource extends JsonResource
                 'createdAt' => $this->created_at,
                 'updatedAt' => $this->updated_at,
             ],
-            // Related objects: the id of the author, linked to the authors endpoint
+            // Related objects: for now only the id of the author
             'relationships' => [
                 'author' => [
                     'data' => [
@@ -41,6 +44,8 @@ class ProductResource extends JsonResource
                     ],
                 ],
             ],
+            // The author object, present only when requested with ?include=author
+            'includes' => new UserResource($this->whenLoaded('author')),
             // Link to this product
             'links' => [
                 'self' => route('products.show', ['product' => $this->id]),
