@@ -14,6 +14,16 @@ class AuthController extends Controller
 {
     use ApiResponses;
 
+    /**
+     * The JWT guard (typed so the editor knows its methods).
+     *
+     * @return \PHPOpenSourceSaver\JWTAuth\JWTGuard
+     */
+    protected function guard()
+    {
+        return Auth::guard('api');
+    }
+
     public function register(RegisterUserRequest $request)
     {
         $user = User::create([
@@ -22,7 +32,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $token = Auth::guard('api')->login($user);
+        $token = $this->guard()->login($user);
 
         return $this->ok('Registered successfully', $this->formatToken($token));
     }
@@ -31,7 +41,7 @@ class AuthController extends Controller
     {
         $credentials = $request->only('email', 'password');
 
-        if (!$token = Auth::guard('api')->attempt($credentials)) {
+        if (!$token = $this->guard()->attempt($credentials)) {
             return $this->error('Invalid credentials', 401);
         }
 
@@ -40,7 +50,7 @@ class AuthController extends Controller
 
     public function me()
     {
-        return $this->ok('User retrieved', Auth::guard('api')->user());
+        return $this->ok('User retrieved', $this->guard()->user());
     }
 
     protected function formatToken(string $token): array
@@ -48,18 +58,18 @@ class AuthController extends Controller
         return [
             'access_token' => $token,
             'token_type'   => 'bearer',
-            'expires_in'   => Auth::guard('api')->factory()->getTTL() * 60,
+            'expires_in'   => $this->guard()->factory()->getTTL() * 60,
         ];
     }
 
     public function refresh()
     {
-        return $this->ok('Token refreshed', $this->formatToken(Auth::guard('api')->refresh()));
+        return $this->ok('Token refreshed', $this->formatToken($this->guard()->refresh()));
     }
 
     public function logout()
     {
-        Auth::guard('api')->logout();
+        $this->guard()->logout();
 
         return $this->ok('Successfully logged out', null);
     }

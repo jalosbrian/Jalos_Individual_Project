@@ -2,27 +2,43 @@
 
 namespace App\Traits;
 
+use Illuminate\Http\JsonResponse;
+
+/**
+ * Reusable helpers that return JSON responses in one consistent format.
+ * Any controller (or the exception handler) can pull them in with "use ApiResponses;".
+ */
 trait ApiResponses
 {
-    protected function ok(string $message, mixed $data = null)
+    /**
+     * Shortcut for a 200 OK response.
+     */
+    protected function ok(string $message, mixed $data = null): JsonResponse
     {
         return $this->success($message, $data, 200);
     }
 
-    protected function success(string $message, mixed $data = null, int $status = 200)
+    /**
+     * Generic success response.
+     * The status code is sent in the body and as the real HTTP status.
+     */
+    protected function success(string $message, mixed $data = null, int $statusCode = 200): JsonResponse
     {
         return response()->json([
-            'message' => $message,
             'data'    => $data,
-            'status'  => $status,
-        ], $status);
+            'message' => $message,
+            'status'  => $statusCode,
+        ], $statusCode);
     }
 
-    protected function error(string $message, int $status = 400)
+    /**
+     * Error response with a single message (for example "Invalid credentials").
+     */
+    protected function error(string $message, int $statusCode): JsonResponse
     {
         return response()->json([
             'message' => $message,
-            'status'  => $status,
-        ], $status);
+            'status'  => $statusCode,
+        ], $statusCode);
     }
 }
