@@ -10,9 +10,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class ProductResource extends JsonResource
 {
-    /**
-     * Build the array that becomes the JSON response.
-     */
     public function toArray(Request $request): array
     {
         return [
@@ -22,17 +19,25 @@ class ProductResource extends JsonResource
             // The product's own fields, renamed to camelCase for the client
             'attributes' => [
                 'product' => $this->product,
-                'description' => $this->description,
+                // Shown on the detail page only: hidden on the list endpoints
+                'description' => $this->when(
+                    ! $request->routeIs(['products.index', 'users.products.index']),
+                    $this->description
+                ),
                 'status' => $this->status,
                 'createdAt' => $this->created_at,
                 'updatedAt' => $this->updated_at,
             ],
-            // Related objects: for now only the id of the author
+            // Related objects: the id of the author, linked to the authors endpoint
             'relationships' => [
                 'author' => [
                     'data' => [
                         'type' => 'user',
                         'id' => $this->user_id,
+                    ],
+                    // Link to the author's own endpoint
+                    'links' => [
+                        'self' => route('authors.show', ['author' => $this->user_id]),
                     ],
                 ],
             ],
