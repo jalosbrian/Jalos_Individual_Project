@@ -23,6 +23,9 @@ Route::middleware('auth:api')->group(function () {
     // GET /products, GET /products/{product}, POST /products and DELETE /products/{product}
     Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
 
+    // PUT replaces the whole product (our own method name: replace)
+    Route::put('products/{product}', [ProductController::class, 'replace']);
+
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 
