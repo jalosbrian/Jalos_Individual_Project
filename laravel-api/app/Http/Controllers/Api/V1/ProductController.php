@@ -7,6 +7,7 @@ use App\Http\Requests\Api\V1\ReplaceProductRequest;
 use App\Http\Requests\Api\V1\StoreProductRequest;
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
+use App\Http\Requests\Api\V1\UpdateProductRequest;
 
 class ProductController extends APIController
 {
@@ -33,6 +34,17 @@ class ProductController extends APIController
         if ($this->include('author')) {
             return new ProductResource($product->load('author'));
         }
+
+        return new ProductResource($product);
+    }
+
+    /**
+     * PATCH /api/v1/products/{product}
+     * Updates the product with the fields sent in the request body.
+     */
+    public function update(UpdateProductRequest $request, Product $product)
+    {
+        $product->update($request->mappedAttributes());
 
         return new ProductResource($product);
     }
