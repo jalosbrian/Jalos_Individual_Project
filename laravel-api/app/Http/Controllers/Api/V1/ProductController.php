@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Filters\V1\ProductFilter;
 use App\Http\Requests\Api\V1\ReplaceProductRequest;
 use App\Http\Requests\Api\V1\StoreProductRequest;
+use App\Http\Requests\Api\V1\UpdateProductRequest;
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
-use App\Http\Requests\Api\V1\UpdateProductRequest;
 
 class ProductController extends APIController
 {
@@ -34,17 +34,6 @@ class ProductController extends APIController
         if ($this->include('author')) {
             return new ProductResource($product->load('author'));
         }
-
-        return new ProductResource($product);
-    }
-
-    /**
-     * PATCH /api/v1/products/{product}
-     * Updates the product with the fields sent in the request body.
-     */
-    public function update(UpdateProductRequest $request, Product $product)
-    {
-        $product->update($request->mappedAttributes());
 
         return new ProductResource($product);
     }
@@ -83,5 +72,21 @@ class ProductController extends APIController
         $product->update($request->mappedAttributes());
 
         return new ProductResource($product);
+    }
+
+    /**
+     * PATCH /api/v1/products/{product}
+     * Updates only the fields that were sent, but only if the policy allows it.
+     */
+    public function update(UpdateProductRequest $request, Product $product)
+    {
+        // Ask ProductPolicy::update() (only the owner may update for now)
+        if ($this->isAble('update', $product)) {
+            $product->update($request->mappedAttributes());
+
+            return new ProductResource($product);
+        }
+
+        return $this->notAuthorized('You are not authorized to update that resource.');
     }
 }
