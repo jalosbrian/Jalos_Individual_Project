@@ -1,69 +1,49 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\AuthorsController;
+use App\Http\Controllers\Api\V1\ProductController;
+use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\Api\V1\UserProductsController;
+use Illuminate\Support\Facades\Route;
 
-use App\Http\Filters\V1\ProductFilter;
-use App\Http\Resources\V1\ProductResource;
-use App\Models\Product;
-use App\Models\User;
-use App\Http\Requests\Api\V1\ReplaceProductRequest;
-use App\Http\Requests\Api\V1\StoreProductRequest;
-use App\Http\Requests\Api\V1\UpdateProductRequest;
+// Public routes: no token needed
+Route::prefix('auth')->group(function () {
+    Route::post('register', [AuthController::class, 'register']);
+    Route::post('login', [AuthController::class, 'login']);
+});
 
-/**
- * Products that belong to one user: /api/v1/users/{user}/products
- */
-class UserProductsController extends APIController
-{
-    public function index(User $user, ProductFilter $filters)
-    {
-        return ProductResource::collection(
-            Product::where('user_id', $user->id)->filter($filters)->paginate()
-        );
-    }
+// Protected routes: the auth:api middleware rejects requests without a valid token (401)
+Route::middleware('auth:api')->group(function () {
+    Route::prefix('auth')->group(function () {
+        Route::post('logout', [AuthController::class, 'logout']);
+        Route::get('me', [AuthController::class, 'me']);
+        Route::post('refresh', [AuthController::class, 'refresh']);
+    });
 
-    public function store(StoreProductRequest $request, User $user)
-    {
-        if ($this->isAble('store', Product::class)) {
-            // ['user' => 'user_id'] turns the id taken from the URL into the user_id column
-            return new ProductResource(
-                Product::create($request->mappedAttributes(['user' => 'user_id']))
-            );
-        }
+    // GET /products, GET /products/{product}, POST /products and DELETE /products/{product}
+    Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
+    // PUT replaces the whole product (our own method name: replace)
+    Route::put('products/{product}', [ProductController::class, 'replace']);
+    // PATCH updates only the fields that were sent
+    Route::patch('products/{product}', [ProductController::class, 'update']);
 
-        return $this->notAuthorized('You are not authorized to create that resource.');
-    }
+    // Authors are read only: list and show
+    Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 
-    public function replace(ReplaceProductRequest $request, User $user, Product $product)
-    {
-        if ($this->isAble('replace', $product)) {
-            $product->update($request->mappedAttributes());
+    // Users (management): list, create, show and delete use the resource routes
+    Route::apiResource('users', UserController::class)->except(['update']);
+    Route::put('users/{user}', [UserController::class, 'replace']);
+    Route::patch('users/{user}', [UserController::class, 'update']);
 
-            return new ProductResource($product);
-        }
+    // Products of one user: GET /users/{user}/products
+    Route::apiResource('users.products', UserProductsController::class)
+        ->only(['index', 'store', 'destroy'])
+        ->scoped(); // the product must belong to the user in the URL (otherwise 404)
 
-        return $this->notAuthorized('You are not authorized to replace that resource.');
-    }
-
-    public function update(UpdateProductRequest $request, User $user, Product $product)
-    {
-        if ($this->isAble('update', $product)) {
-            $product->update($request->mappedAttributes());
-
-            return new ProductResource($product);
-        }
-
-        return $this->notAuthorized('You are not authorized to update that resource.');
-    }
-
-    public function destroy(User $user, Product $product)
-    {
-        if ($this->isAble('delete', $product)) {
-            $product->delete();
-
-            return $this->ok('Product successfully deleted');
-        }
-
-        return $this->notAuthorized('You are not authorized to delete that resource.');
-    }
-}
+    // PUT and PATCH use our own method names, so they are registered by hand
+    Route::put('users/{user}/products/{product}', [UserProductsController::class, 'replace'])
+        ->scopeBindings();
+    Route::patch('users/{user}/products/{product}', [UserProductsController::class, 'update'])
+        ->scopeBindings();
+});
