@@ -531,7 +531,7 @@ endpoints:
         name: data.attributes.status
         description: ''
         required: false
-        example: C
+        example: X
         type: string
         enumValues:
           - A
@@ -590,7 +590,7 @@ endpoints:
         attributes:
           product: architecto
           description: 'Eius et animi quos velit et.'
-          status: C
+          status: X
         relationships:
           user:
             data: []

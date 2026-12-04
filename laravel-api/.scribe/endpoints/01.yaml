@@ -471,7 +471,7 @@ endpoints:
         name: data.attributes.status
         description: ''
         required: true
-        example: C
+        example: A
         type: string
         enumValues:
           - A
@@ -530,7 +530,7 @@ endpoints:
         attributes:
           product: architecto
           description: 'Eius et animi quos velit et.'
-          status: C
+          status: A
         relationships:
           user:
             data:
@@ -634,7 +634,7 @@ endpoints:
         name: data.attributes.status
         description: ''
         required: false
-        example: A
+        example: C
         type: string
         enumValues:
           - A
@@ -693,7 +693,7 @@ endpoints:
         attributes:
           product: architecto
           description: 'Eius et animi quos velit et.'
-          status: A
+          status: C
         relationships:
           user:
             data: []

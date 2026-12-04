@@ -6,48 +6,93 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Builds fake Product rows for seeding and testing.
- * For CupTrack, each product is a coffee order.
- *
  * @extends Factory<\App\Models\Product>
  */
 class ProductFactory extends Factory
 {
-    /**
-     * The default values of one fake product.
-     */
     public function definition(): array
     {
         return [
-            // A random coffee drink as the product name
-            'product'     => fake()->randomElement([
-                'Caramel Latte',
-                'Americano',
+            'product' => fake()->randomElement([
                 'Spanish Latte',
+                'Caramel Latte',
+                'Vanilla Latte',
+                'Hazelnut Latte',
+                'Matcha Espresso Latte',
+                'Salted Caramel Latte',
+                'Brown Sugar Latte',
+                'Honey Latte',
+                'Coconut Latte',
+                'Classic Cafe Latte',
+                'Hot Americano',
+                'Iced Americano',
                 'Cappuccino',
-                'Mocha',
+                'Classic Espresso',
+                'Double Espresso',
                 'Flat White',
-                'Espresso',
-                'Vanilla Cold Brew',
+                'Caramel Macchiato',
                 'Hazelnut Macchiato',
+                'Dark Chocolate Mocha',
+                'White Chocolate Mocha',
+                'Classic Cold Brew',
+                'Vanilla Cold Brew',
+                'Caramel Cold Brew',
+                'Vietnamese Coffee',
                 'Kapeng Barako',
+                'Sagada Coffee',
+                'Benguet Coffee',
+                'Caramel Coffee Frappe',
+                'Mocha Coffee Frappe',
+                'Cookies and Cream Coffee Frappe',
             ]),
-            // Size, milk and extras for the order
-            'description' => fake()->randomElement(['Small', 'Medium', 'Large'])
-                . ', '
-                . fake()->randomElement(['hot', 'iced'])
-                . ', '
-                . fake()->randomElement([
-                    'regular sugar',
-                    'less sugar',
-                    'no sugar',
-                    'extra shot',
-                    'oat milk',
+
+            'description' => 'Size: ' .
+                fake()->randomElement([
+                    'Small',
+                    'Medium',
+                    'Large',
+                ]) .
+
+                ' | Temperature: ' .
+                fake()->randomElement([
+                    'Hot',
+                    'Iced',
+                ]) .
+
+                ' | Sugar Level: ' .
+                fake()->randomElement([
+                    '0%',
+                    '25%',
+                    '50%',
+                    '75%',
+                    '100%',
+                ]) .
+
+                ' | Milk: ' .
+                fake()->randomElement([
+                    'Fresh Milk',
+                    'Oat Milk',
+                    'Almond Milk',
+                    'No Milk',
+                ]) .
+
+                ' | Add-ons: ' .
+                fake()->randomElement([
+                    'None',
+                    'Extra Espresso Shot',
+                    'Caramel Syrup',
+                    'Vanilla Syrup',
+                    'Whipped Cream',
                 ]),
-            // One of the four allowed status codes
-            'status'      => fake()->randomElement(['A', 'C', 'H', 'X']),
-            // Creates a user for the product unless one is supplied
-            'user_id'     => User::factory(),
+
+            'status' => fake()->randomElement([
+                'A',
+                'C',
+                'H',
+                'X',
+            ]),
+
+            'user_id' => User::factory(),
         ];
     }
 }

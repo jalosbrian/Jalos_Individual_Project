@@ -2081,7 +2081,7 @@ Replaces the whole product, but only if the policy allows it.</h2>
         \"attributes\": {
             \"product\": \"architecto\",
             \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"C\"
+            \"status\": \"A\"
         },
         \"relationships\": {
             \"user\": {
@@ -2111,7 +2111,7 @@ let body = {
         "attributes": {
             "product": "architecto",
             "description": "Eius et animi quos velit et.",
-            "status": "C"
+            "status": "A"
         },
         "relationships": {
             "user": {
@@ -2281,10 +2281,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.attributes.status"                data-endpoint="PUTapi-v1-products--product_id-"
-               value="C"
+               value="A"
                data-component="body">
     <br>
-<p>Example: <code>C</code></p>
+<p>Example: <code>A</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
                     </div>
@@ -2366,7 +2366,7 @@ Updates only the fields that were sent, but only if the policy allows it.</h2>
         \"attributes\": {
             \"product\": \"architecto\",
             \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"A\"
+            \"status\": \"C\"
         },
         \"relationships\": {
             \"user\": {
@@ -2394,7 +2394,7 @@ let body = {
         "attributes": {
             "product": "architecto",
             "description": "Eius et animi quos velit et.",
-            "status": "A"
+            "status": "C"
         },
         "relationships": {
             "user": {
@@ -2562,10 +2562,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.attributes.status"                data-endpoint="PATCHapi-v1-products--product_id-"
-               value="A"
+               value="C"
                data-component="body">
     <br>
-<p>Example: <code>A</code></p>
+<p>Example: <code>C</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
                     </div>
@@ -3499,7 +3499,7 @@ Updates only the fields that were sent.</h2>
         \"attributes\": {
             \"product\": \"architecto\",
             \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"C\"
+            \"status\": \"X\"
         },
         \"relationships\": {
             \"user\": {
@@ -3527,7 +3527,7 @@ let body = {
         "attributes": {
             "product": "architecto",
             "description": "Eius et animi quos velit et.",
-            "status": "C"
+            "status": "X"
         },
         "relationships": {
             "user": {
@@ -3707,10 +3707,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.attributes.status"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
-               value="C"
+               value="X"
                data-component="body">
     <br>
-<p>Example: <code>C</code></p>
+<p>Example: <code>X</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
                     </div>
