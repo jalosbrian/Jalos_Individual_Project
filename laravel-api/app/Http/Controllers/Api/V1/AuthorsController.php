@@ -9,6 +9,9 @@ use App\Models\User;
 /**
  * Read-only view of the users who have written products (the "authors").
  */
+/**
+ * @group Authors
+ */
 class AuthorsController extends APIController
 {
     /**
